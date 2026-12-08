@@ -12,6 +12,16 @@
 !expected_outputs.json
 !tests/test_*.py
 
+# Notebooks, scripts, figures and reports
+!notebooks/0[1-4]_*.ipynb
+!html/0[1-4]_*.html
+!import_previous_results.py
+!requirements-notebooks.txt
+!scripts/kindle_*.py
+!figures/*.png
+!reports/*.pdf
+!reports/*.docx
+
 # Model artifacts (derived files only)
 !artifacts/catalog.parquet
 !artifacts/itemknn_sim.npz
@@ -21,8 +31,10 @@
 !artifacts/expected_outputs.json
 
 # Raw data and caches: never commit
+# (artifacts/results/ and artifacts/assurance/ are created by the notebooks)
 data/
 cache/
+.ipynb_checkpoints/
 *.jsonl
 *.jsonl.gz
 *.csv
@@ -38,3 +50,6 @@ __pycache__/
 .env.*
 *.pem
 *.key
+
+# Small result tables read by the notebooks (override *.csv above)
+!figures/*.csv

@@ -1,0 +1,9 @@
+# Everything needed to run the notebooks (01-04), on top of the app's requirements.
+# Versions used for the results in the notebooks and reports (Python 3.11.18).
+-r requirements.txt
+implicit==0.7.3
+duckdb==2.0.0
+matplotlib==3.10.9
+jupyterlab==4.6.6
+ipykernel==7.4.0
+nbconvert==7.17.2

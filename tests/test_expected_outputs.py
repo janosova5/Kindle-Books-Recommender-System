@@ -14,15 +14,15 @@ FIELDS = ("parent_asin", "title", "author", "genre", "score")
 
 def _normalize(books):
     # JSON stores missing values as null, the backend may return NaN.
-    return [
-        {
-            key: None
-            if isinstance(book.get(key), float) and math.isnan(book[key])
-            else book.get(key)
-            for key in FIELDS
-        }
-        for book in books
-    ]
+    # Scores are rounded: the last digits of a float differ between
+    # machines (BLAS, CPU), which does not change the recommendations.
+    def value(book, key):
+        item = book.get(key)
+        if isinstance(item, float):
+            return None if math.isnan(item) else round(item, 6)
+        return item
+
+    return [{key: value(book, key) for key in FIELDS} for book in books]
 
 
 def test_backend_matches_three_reference_inputs():
